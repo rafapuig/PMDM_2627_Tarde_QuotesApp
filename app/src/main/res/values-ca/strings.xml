@@ -3,4 +3,5 @@
     <string name="app_name">QuotesApp</string>
     <string name="back">Enrere</string>
     <string name="about">Acerca de ...</string>
+    <string name="share">Compartir</string>
 </resources>
