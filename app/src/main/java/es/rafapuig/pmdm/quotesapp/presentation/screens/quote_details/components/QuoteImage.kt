@@ -44,8 +44,6 @@ fun QuoteImage(
     quote: Quote,
     modifier: Modifier = Modifier
 ) {
-
-
     val shape = MaterialTheme.shapes.extraLarge
 
     BoxWithConstraints(
@@ -59,7 +57,9 @@ fun QuoteImage(
 
         val density = LocalDensity.current
 
-        val widthPx = with(density) { maxWidth.roundToPx() }
+        val widthPx = with(density) {
+            maxWidth.roundToPx()
+        }
 
         val painter = rememberAsyncImagePainter(
             model = ImageRequest.Builder(LocalContext.current)
