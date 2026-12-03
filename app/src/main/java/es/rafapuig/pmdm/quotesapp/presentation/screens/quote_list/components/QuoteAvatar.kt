@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import es.rafapuig.pmdm.quotesapp.R
 import es.rafapuig.pmdm.quotesapp.domain.model.Quote
 import es.rafapuig.pmdm.quotesapp.presentation.preview.QuoteParameterProvider
+import es.rafapuig.pmdm.quotesapp.presentation.utils.avatarColor
 import es.rafapuig.pmdm.quotesapp.presentation.utils.avatarInitials
 import es.rafapuig.pmdm.quotesapp.ui.theme.QuotesAppTheme
 
@@ -38,13 +39,13 @@ fun QuoteAvatar(
     quote: Quote,
     modifier: Modifier = Modifier,
     size: Dp = 52.dp,
-    color: Color = Color.Cyan
+    //color: Color = Color.Cyan
 ) {
     Box(
         modifier = modifier
             .size(size)
             .clip(CircleShape)
-            .background(color),
+            .background(quote.author.avatarColor()),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -69,7 +70,8 @@ private fun QuoteAvatarPreview(
 ) {
     QuotesAppTheme {
         QuoteAvatar(
-            quote = quote
+            quote = quote,
+            //color = quote.author.avatarColor()
         )
     }
 }

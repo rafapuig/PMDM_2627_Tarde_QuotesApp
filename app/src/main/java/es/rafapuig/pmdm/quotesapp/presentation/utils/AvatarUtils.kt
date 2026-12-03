@@ -1,5 +1,10 @@
 package es.rafapuig.pmdm.quotesapp.presentation.utils
 
+import androidx.compose.ui.graphics.Color
+import es.rafapuig.pmdm.quotesapp.domain.model.Quote
+import es.rafapuig.pmdm.quotesapp.ui.theme.brightAvatarColors50
+import kotlin.math.absoluteValue
+
 fun String.avatarInitials() = trim()
     .split("\\s+".toRegex())
     .filter { word -> word.isNotBlank() }
@@ -11,3 +16,6 @@ fun String.avatarInitials() = trim()
         }
     }
     .uppercase()
+
+fun String.avatarColor(colors: List<Color> = brightAvatarColors50) =
+    colors[hashCode().absoluteValue % colors.size]
