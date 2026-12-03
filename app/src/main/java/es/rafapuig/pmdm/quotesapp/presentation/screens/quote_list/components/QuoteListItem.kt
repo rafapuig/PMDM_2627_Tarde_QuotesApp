@@ -3,8 +3,10 @@ package es.rafapuig.pmdm.quotesapp.presentation.screens.quote_list.components
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +38,7 @@ fun QuoteListItem(
 ) {
     Row(
         modifier = modifier
+            .height(IntrinsicSize.Max)
             .clip(MaterialTheme.shapes.medium)
             .clickable { onQuoteClick(quote) }
             .padding(vertical = 8.dp, horizontal = 12.dp),
@@ -68,8 +71,13 @@ fun QuoteListItem(
                     //modifier = Modifier
                 )
                 Icon(
-                    painter = painterResource(R.drawable.baseline_favorite_border_24),
-                    contentDescription = "Favorite"
+                    painter = painterResource(
+                        if(quote.isFavorite) R.drawable.baseline_star_24
+                                else R.drawable.outline_star_24),
+                    contentDescription = "Favorite",
+                    modifier = Modifier.clickable {
+                        onFavoriteClick(quote)
+                    }
                 )
             }
         }
@@ -79,10 +87,10 @@ fun QuoteListItem(
 @Preview(showBackground = true)
 @Composable
 private fun QuoteListItemPreview(
-    @PreviewParameter(QuoteParameterProvider::class, 5)
+    @PreviewParameter(QuoteParameterProvider::class, 15)
     quote: Quote
 ) {
-    QuotesAppTheme(darkTheme = false) {
+    QuotesAppTheme(darkTheme = true) {
         Surface {
             QuoteListItem(
                 quote = quote
