@@ -12,6 +12,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.motionEventSpy
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -23,7 +24,9 @@ import es.rafapuig.pmdm.quotesapp.ui.theme.QuotesAppTheme
 @Composable
 fun QuoteDetails(
     quote: Quote,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onFavoriteClick: (Quote) -> Unit = {},
+    onShareClick: (Quote) -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -42,16 +45,26 @@ fun QuoteDetails(
                 .aspectRatio(1f)
         )
 
-        QuoteText(quoteText = quote.text,
-            modifier = Modifier.height(250.dp))
+        QuoteText(
+            quoteText = quote.text,
+            modifier = Modifier.height(250.dp)
+        )
+
+        AuthorText(
+            authorText = quote.author,
+            modifier = Modifier.align(Alignment.End)
+        )
 
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             FavoriteChip(
-                isFavorite = quote.isFavorite
+                isFavorite = quote.isFavorite,
+                onClick = { onFavoriteClick(quote) }
             )
-            ShareChip()
+            ShareChip(
+                onClick = { onShareClick(quote) }
+            )
         }
     }
 }
