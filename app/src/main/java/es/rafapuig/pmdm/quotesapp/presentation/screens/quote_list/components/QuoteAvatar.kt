@@ -65,7 +65,7 @@ fun QuoteAvatar(
 private fun QuoteAvatarPreview(
     @PreviewParameter(
         QuoteParameterProvider::class,
-        limit = 5
+        limit = 10
     ) quote: Quote
 ) {
     QuotesAppTheme {
