@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import es.rafapuig.pmdm.quotesapp.R
 import es.rafapuig.pmdm.quotesapp.domain.model.Quote
 import es.rafapuig.pmdm.quotesapp.presentation.preview.QuoteParameterProvider
+import es.rafapuig.pmdm.quotesapp.presentation.utils.avatarInitials
 import es.rafapuig.pmdm.quotesapp.ui.theme.QuotesAppTheme
 
 private val robotoCondensedFont = FontFamily(
@@ -47,7 +48,7 @@ fun QuoteAvatar(
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = quote.author.substring(0,2).uppercase(),
+            text = quote.author.avatarInitials(),
             color = Color.White,
             fontWeight = FontWeight.Bold,
             fontFamily = robotoCondensedFont,
