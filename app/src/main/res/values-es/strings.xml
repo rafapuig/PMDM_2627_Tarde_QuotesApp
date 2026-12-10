@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">QuotesApp</string>
+    <string name="app_name">Citas de programación</string>
     <string name="back">Atrás</string>
     <string name="about">Acerca de ...</string>
     <string name="share">Compartir</string>

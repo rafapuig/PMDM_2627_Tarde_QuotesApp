@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">QuotesApp</string>
+    <string name="app_name">Programming Quotes</string>
     <string name="back">Back</string>
     <string name="about">About ...</string>
     <string name="share">Share</string>
