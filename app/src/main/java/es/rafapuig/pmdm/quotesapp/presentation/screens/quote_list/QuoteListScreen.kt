@@ -23,6 +23,7 @@ fun QuoteListScreen(
         FilteredQuoteList(
             modifier = Modifier.padding(innerPadding),
             quotes = quotes,
+            isSearchBarVisible = false
         )
     }
 }
