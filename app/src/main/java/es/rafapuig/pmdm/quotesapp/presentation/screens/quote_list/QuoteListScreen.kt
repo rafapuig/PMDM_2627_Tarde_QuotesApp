@@ -23,6 +23,7 @@ fun QuoteListScreen(
     quotes: List<Quote>,
     modifier: Modifier = Modifier,
     onQuoteSelected: (Quote) -> Unit = {},
+    onQuoteFavorite: (Quote) -> Unit = {},
     onRandomQuote: () -> Unit = {},
     onAbout: () -> Unit = {}
 ) {
@@ -48,7 +49,8 @@ fun QuoteListScreen(
             modifier = Modifier.padding(innerPadding),
             quotes = quotes,
             isSearchBarVisible = toggleSearchBar,
-            onQuoteSelected = onQuoteSelected
+            onQuoteSelected = onQuoteSelected,
+            onQuoteFavorite = onQuoteFavorite
         )
     }
 }

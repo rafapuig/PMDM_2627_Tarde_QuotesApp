@@ -23,7 +23,8 @@ fun FilteredQuoteList(
     quotes: List<Quote>,
     isSearchBarVisible: Boolean,
     modifier: Modifier = Modifier,
-    onQuoteSelected : (Quote) -> Unit = {}
+    onQuoteSelected : (Quote) -> Unit = {},
+    onQuoteFavorite: (Quote) -> Unit = {},
 ) {
     var query by rememberSaveable { mutableStateOf("") }
 
@@ -44,7 +45,8 @@ fun FilteredQuoteList(
                 quote = quote,
                 modifier = Modifier
                     .padding(horizontal = 6.dp, vertical = 2.dp),
-                onQuoteClick = onQuoteSelected
+                onQuoteClick = onQuoteSelected,
+                onFavoriteClick = onQuoteFavorite
             )
         }
     }

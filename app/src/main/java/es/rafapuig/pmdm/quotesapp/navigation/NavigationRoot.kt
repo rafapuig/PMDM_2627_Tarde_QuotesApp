@@ -33,6 +33,9 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
                 QuoteListScreen(
                     quotes = QuoteManager.quotes,
                     onRandomQuote = {},
+                    onQuoteFavorite = {
+                        QuoteManager.toggleFavorite(it.id)
+                    },
                     onQuoteSelected = {
                         backStack += QuoteDetailsScreenKey(it.id)
                     },
